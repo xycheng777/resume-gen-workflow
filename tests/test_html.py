@@ -87,3 +87,31 @@ def test_html_invalid_profile_does_not_overwrite(
 
     assert code == 2
     assert output.read_text(encoding="utf-8") == before
+
+
+def test_html_default_output_name(full_profile: dict, tmp_path, monkeypatch) -> None:
+    source = tmp_path / "profile.json"
+    source.write_text(json.dumps(full_profile, ensure_ascii=False), encoding="utf-8")
+
+    # --format html 未传 --output：写 resume.html，不产生 resume.md。
+    html_dir = tmp_path / "html"
+    html_dir.mkdir()
+    monkeypatch.chdir(html_dir)
+    assert main(["--input", str(source), "--format", "html"]) == 0
+    generated = html_dir / "resume.html"
+    assert generated.exists()
+    assert not (html_dir / "resume.md").exists()
+    assert generated.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
+
+    # 默认格式仍写 resume.md，不产生 resume.html。
+    md_dir = tmp_path / "md"
+    md_dir.mkdir()
+    monkeypatch.chdir(md_dir)
+    assert main(["--input", str(source)]) == 0
+    assert (md_dir / "resume.md").exists()
+    assert not (md_dir / "resume.html").exists()
+
+    # 显式 --output 优先，不按格式改名。
+    target = tmp_path / "custom.md"
+    assert main(["--input", str(source), "--format", "html", "--output", str(target)]) == 0
+    assert target.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
