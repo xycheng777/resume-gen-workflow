@@ -40,36 +40,34 @@ python -m pytest tests/test_html.py -v
 | 11 | `test_html.py::test_html_hides_empty_sections` | AC-10 | 极简资料不输出空 `<section>`、无「摘要」「暂无」；空对象返回 `""` |
 | 12 | `test_html.py::test_html_invalid_format_exits_without_writing` | AC-11 | `--format pdf` 抛 `SystemExit(2)`、stderr 含 `invalid choice`、不写文件 |
 | 13 | `test_html.py::test_html_invalid_profile_does_not_overwrite` | AC-12 | 非法输入返回 2，已有 `resume.html` 内容不变 |
-| — | **缺失：`test_html_default_output_name`** | **AC-13** | **对照 AC 追踪表时发现 AC-13 没有用例，且实现也未按 D17 推导默认文件名 → 转缺陷 Issue #4，修复 PR #5 补上** |
+| 14 | `test_html.py::test_html_default_output_name` | AC-13 | `--format html` 不传 `--output` 时写 `resume.html` 且不产生 `resume.md`；默认格式写 `resume.md`；显式 `--output` 优先且不改扩展名（PR #5 补入） |
 
-**测试覆盖缺口（如实记录）**：本表第 13 条之后，AC-01–AC-12 均有自动化用例；**AC-13（默认输出文件名随格式）在 PR #3 合入时既无用例、实现也与 D17 不符**。这不是"没发现"，而是先写进 AC 追踪表、在核对时发现的——按质量流程记为缺陷 Issue #4（见第 6 节），在 PR #5 先补失败用例再修实现。
+**覆盖情况（如实记录）**：PR #3 合入时，AC-01–AC-12 有自动化用例，**AC-13（默认输出文件名随格式）既无用例、实现也与 D17 不符**——是在核对本追踪表时发现的，记为缺陷 Issue #4（见第 6 节）；PR #5 先补失败用例（第 14 条）再修实现。修复后 14 条用例覆盖 AC-01–AC-13 全部验收标准。
 
 ## 3. 测试运行记录（本地）
 
 - 时间：2026-12-26
 - 环境：Windows 11 · Git Bash · Python 3.13.14 · pytest 9.2.0 · pluggy 1.7.0
 - 命令：`python -m pytest -v`
-- 结果：**13 passed in 0.42s**
-- 原始输出：`evidence/pytest-local.txt`（完整 `-v` 输出，含每条用例名与通过状态）
+- 结果：**14 passed in 1.87s**（PR #5 修复后；PR #3 提交时为 13 passed in 0.42s，两次记录分别保存在 `evidence/pytest-after-fix.txt` 与 `evidence/pytest-local.txt`）
 
 ```text
 tests/test_cli.py::test_cli_error_does_not_overwrite PASSED              [  7%]
-tests/test_cli.py::test_cli_default_output_overwrites_silently PASSED    [ 15%]
-tests/test_html.py::test_html_full_profile_structure PASSED              [ 23%]
-tests/test_html.py::test_html_escapes_user_text PASSED                   [ 30%]
-tests/test_html.py::test_html_hides_empty_sections PASSED                [ 38%]
-tests/test_html.py::test_html_invalid_format_exits_without_writing PASSED [ 46%]
-tests/test_html.py::test_html_invalid_profile_does_not_overwrite PASSED  [ 53%]
-tests/test_loader.py::test_invalid_start_report_path PASSED              [ 61%]
-tests/test_loader.py::test_invalid_month_13 PASSED                       [ 69%]
-tests/test_renderer.py::test_full_profile_section_order PASSED           [ 76%]
-tests/test_renderer.py::test_hide_empty_sections PASSED                  [ 84%]
+tests/test_cli.py::test_cli_default_output_overwrites_silently PASSED    [ 14%]
+tests/test_html.py::test_html_full_profile_structure PASSED              [ 21%]
+tests/test_html.py::test_html_escapes_user_text PASSED                   [ 28%]
+tests/test_html.py::test_html_hides_empty_sections PASSED                [ 35%]
+tests/test_html.py::test_html_invalid_format_exits_without_writing PASSED [ 42%]
+tests/test_html.py::test_html_invalid_profile_does_not_overwrite PASSED  [ 50%]
+tests/test_html.py::test_html_default_output_name PASSED                 [ 57%]
+tests/test_loader.py::test_invalid_start_report_path PASSED              [ 64%]
+tests/test_loader.py::test_invalid_month_13 PASSED                       [ 71%]
+tests/test_renderer.py::test_full_profile_section_order PASSED           [ 78%]
+tests/test_renderer.py::test_hide_empty_sections PASSED                  [ 85%]
 tests/test_renderer.py::test_contact_single_email PASSED                 [ 92%]
 tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
-============================= 13 passed in 0.42s ==============================
+============================= 14 passed in 1.87s =============================
 ```
-
-> PR #5 合并后此处应为 14 passed（新增 `test_html_default_output_name`），运行记录另存 `evidence/pytest-after-fix.txt`。
 
 ## 4. 持续集成（CI）记录
 
@@ -95,7 +93,7 @@ tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
 | AC-09（HTML 转义） | 姓名 = `A&B <script>alert(1)</script>`，highlight 含 `&` 与引号 | 退出码 0；`<title>` 与 `<h1>` 为 `A&amp;B &lt;script&gt;alert(1)&lt;/script&gt;`；`<li>` 中 `&` 转义为 `&amp;`、引号为 `&#x27;`；未转义 `<script` 出现 0 次 |
 | AC-11（非法 `--format`） | `--format pdf --output out11.md` | 退出码 2；stderr：`argument --format: invalid choice: 'pdf' (choose from 'md', 'html')`；`out11.md` 不存在 |
 | AC-12（HTML 非法输入不覆盖） | 已存在 `keep.html` 内容 `KEEP`，输入 `profile_invalid_date.json` | 退出码 2；stderr 含 `experience[1].start = "2023年3月"，期望格式 YYYY-MM`；`keep.html` 仍为 `KEEP` |
-| AC-13（默认输出文件名） | 见 Issue #4 | **未通过 / 未覆盖：实际写入 `resume.md`（1941 字节 HTML），未生成 `resume.html`** |
+| AC-13（默认输出文件名） | 修复后：不传 `--output` 运行 `--format html` / 不带 `--format` / 显式 `--output` | 通过：html 生成 `resume.html` 且不生成 `resume.md`；默认生成 `resume.md`；显式 `--output` 按原路径写（Issue #4 → PR #5，`test_html_default_output_name`） |
 
 ## 6. 代码审查与缺陷记录
 
@@ -121,6 +119,7 @@ tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
 | 根因 | ① 实现：`--output` 的 `default` 仍写死 `Path("resume.md")`，没有按 `--format` 推导默认文件名；② 测试：`pr#3` 的 5 个用例都在 `--output` 显式给出的前提下测试，缺少默认文件名的用例，漏掉了这条 AC |
 | 修复方案 | 先写 `test_html_default_output_name` 复现失败 → `--output` 默认改为 `None`，未给出时按 `f"resume.{args.format}"` 解析 → 全部 14 个用例通过 → CI 双版本绿后合并 |
 | 关联 | 修复分支 `fix/html-default-output`，PR #5（`Fixes #4`）；修复后 `main` 上 Issue 自动关闭 |
-| 状态 | **待修复（PR #5）**；修复后在本表补"复验结果"与日期 |
+| 状态 | **已修复并关闭**（PR #5 `Fixes #4`，合并后 Issue 自动关闭） |
+| 复验结果 | 2026-12-26：`--format html` 不传 `--output` 生成 `resume.html`（不生成 `resume.md`）；`test_html_default_output_name` 通过，本地 14 passed；Actions 3.12 / 3.13 均绿 |
 
 **判断：测试不是"证明代码能跑"，而是把每条验收标准钉死成可重复的检查——漏一条 AC 的用例，缺陷就会从缝里漏出去。**

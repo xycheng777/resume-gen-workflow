@@ -6,7 +6,7 @@
 - 7 阶段工作流：需求分析 → 软件设计 → 编码实现 → 版本管理 → 软件测试 → 质量保障 → 软件交付
 - 过程文档在 [`docs/`](docs/)，原始证据在 [`evidence/`](evidence/)，工作流说明见 [docs/workflow.md](docs/workflow.md)
 
-> **当前状态**：主功能已完成（13 passed）；代码审查发现一处与 D17 / AC-13 不符的缺陷，正在 **Issue #4 → PR #5** 中修复（补 `test_html_default_output_name` 后变为 14 passed）。
+> **当前状态**：v2.0 全部完成，本地 **14 passed**、CI（Python 3.12 / 3.13）全绿；代码审查中发现并修复了 1 个与 D17 / AC-13 不符的缺陷（Issue #4 → PR #5）。
 
 ## 仓库地图
 
@@ -100,7 +100,7 @@ lina@example.com
 python -m pytest -q
 ```
 
-本地实际结果（2026-12-26，Python 3.13.14 · pytest 9.2.0）：`13 passed in 0.42s`（详见 [docs/testing.md](docs/testing.md) 与 `evidence/pytest-local.txt`；PR #5 补入第 14 个用例后为 14 passed）。CI 在 Python 3.12 / 3.13 双版本上运行同一套用例。
+本地实际结果（2026-12-26，Python 3.13.14 · pytest 9.2.0）：`14 passed in 1.87s`（详见 [docs/testing.md](docs/testing.md)；PR #3 时为 13 passed，PR #5 补入 `test_html_default_output_name` 后为 14 passed，两次原始输出见 `evidence/pytest-local.txt` 与 `evidence/pytest-after-fix.txt`）。CI 在 Python 3.12 / 3.13 双版本上运行同一套用例。
 
 ## 验收对照表
 
@@ -118,7 +118,7 @@ python -m pytest -q
 | AC-10 HTML 空栏目隐藏 | `test_html_hides_empty_sections` | ✅ |
 | AC-11 非法 `--format` 不写文件 | `test_html_invalid_format_exits_without_writing` | ✅ |
 | AC-12 HTML 非法输入不覆盖 | `test_html_invalid_profile_does_not_overwrite` | ✅ |
-| AC-13 默认输出文件名随格式 | `test_html_default_output_name`（PR #5） | ⚠ 修复中：Issue #4 |
+| AC-13 默认输出文件名随格式 | `test_html_default_output_name`（PR #5）、`evidence/pytest-after-fix.txt` | ✅ |
 
 ## GitHub 记录
 
