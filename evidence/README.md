@@ -6,7 +6,7 @@
 |---|---|---|---|
 | `pytest-local.txt` | 2026-12-26 | 本地 `python -m pytest -v` 完整输出（13 passed，PR #3 状态） | 已有 |
 | `acceptance-local.txt` | 2026-12-26 | 干净目录中按 AC 逐条运行 CLI 的完整命令与输出 | 已有 |
-| `pytest-after-fix.txt` | PR #5 修复后 | 本地 `python -m pytest -v` 输出（14 passed） | 待补（运行后保存） |
+| `pytest-after-fix.txt` | 2026-12-26 | PR #5 修复后本地 `python -m pytest -v` 输出（14 passed） | 已有 |
 | `ci-pr3.txt` / `ci-main.txt` 等 | push 后 | GitHub Actions 运行结果（日志导出或页面截图说明） | 待补 |
 | `pr3-review.md`（可选） | 审查后 | 粘贴 PR #3 页面上的审查意见与回复 | 待补 |
 

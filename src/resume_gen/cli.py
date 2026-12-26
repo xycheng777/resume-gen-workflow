@@ -28,22 +28,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--output",
-        default=Path("resume.md"),
+        default=None,
         type=Path,
-        help="输出文件路径（默认当前目录 resume.md，已存在则直接覆盖）",
+        help="输出文件路径（缺省：md 为 resume.md，html 为 resume.html；已存在则直接覆盖）",
     )
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    # D17：未显式给出 --output 时，默认输出文件名随格式变化。
+    output = args.output if args.output is not None else Path(f"resume.{args.format}")
 
     try:
         profile = load_profile(args.input)
         validate_profile(profile)
         content = render_html(profile) if args.format == "html" else render(profile)
         # 只有全部校验通过并且渲染完成后，才打开输出文件。
-        with args.output.open("w", encoding="utf-8", newline="\n") as handle:
+        with output.open("w", encoding="utf-8", newline="\n") as handle:
             handle.write(content)
     except ValidationError as exc:
         for message in exc.errors:

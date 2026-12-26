@@ -149,4 +149,4 @@ body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; ... }
 |---|---|---|---|
 | 2026-12-24 | v1.0 | 小组阶段需求契约（FlowKit 五阶段），冻结 D1–D9，AC-01–AC-07 | 小组仓库 Issue |
 | 2026-12-26 | v2.0 | 个人增量：新增 `--format html`（FR-13–FR-18、D10–D17、AC-08–AC-13）；HTML 从 Out 移入 In；默认输出名改为随格式（D17） | 个人仓库 Issue #1、PR #2 |
-| （待填） | v2.0.1 | 修复 Issue #4：`--format html` 未传 `--output` 时仍写入 `resume.md`，与 D17 / AC-13 不符；补用例 `test_html_default_output_name` | PR #5；修复后在 `docs/testing.md` 缺陷记录中登记 |
+| 2026-12-26 | v2.0.1 | 修复 Issue #4：`--format html` 未传 `--output` 时仍写入 `resume.md`，与 D17 / AC-13 不符；`--output` 缺省改为按 `--format` 推导，补用例 `test_html_default_output_name` | PR #5（`Fixes #4`）；缺陷记录见 `docs/testing.md` 第 6 节 |
