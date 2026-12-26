@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "resume-gen"
-version = "0.1.0"
-description = "Markdown 简历生成器：读取 JSON 个人资料，生成排版整洁的 Markdown 简历"
+version = "0.2.0"
+description = "简历生成器：读取 JSON 个人资料，生成 Markdown 或单文件 HTML 简历"
 requires-python = ">=3.12"
 dependencies = []
 readme = "README.md"
@@ -19,4 +19,3 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-
