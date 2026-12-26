@@ -1,0 +1,74 @@
+# 本地人工验收记录（2026-12-26，Windows 11 · Git Bash · Python 3.13.14 · pytest 9.2.0）
+# 工作目录：临时空目录；命令中 python 指项目虚拟环境解释器，PYTHONPATH 指向 src/
+
+## 验收 1：Markdown 完整资料（AC-01 / AC-02）
+$ python -m resume_gen --input examples/profile_full.json --output out1.md
+exit=0
+1:# 张伟
+4:## 摘要
+7:## 教育
+8:### 华东师范大学 · 本科 · 计算机科学与技术（2015-09 – 2019-06）
+10:## 工作经历
+11:### 云帆数据 · 高级后端工程师（2021-03 – 至今）
+15:### 星河科技 · 后端工程师（2020-01 – 2020-12）
+19:### 晨光软件 · 开发实习生（2020-01 – 2020-06）
+22:## 项目
+23:### resume_gen · 独立开发（2024-10 – 2024-11）
+
+## 验收 3：Markdown 极简资料，隐藏空栏目（AC-03 / AC-04）
+$ python -m resume_gen --input examples/profile_minimal.json --output out3.md
+exit=0
+# 李娜
+lina@example.com
+---
+0
+
+## 验收 8：HTML 完整资料（AC-08）
+$ python -m resume_gen --input examples/profile_full.json --format html --output out8.html
+exit=0
+1941 out8.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张伟</title>
+<style>
+body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+<h1>张伟</h1>
+<p class="info">后端工程师 ｜ zhangwei@example.com ｜ 138-0000-0000 ｜ 上海</p>
+</header>
+<section id="summary">
+<h2>摘要</h2>
+<p>热爱工程实践的后端工程师，关注可测试、可维护的服务设计。</p>
+</section>
+...
+</article>
+</section>
+</body>
+</html>
+
+## 验收 9：HTML 转义（AC-09）
+$ python - <<PY ... name="A&B <script>alert(1)</script>" ... --format html
+exit=0
+<title>A&amp;B &lt;script&gt;alert(1)&lt;/script&gt;</title>
+<h1>A&amp;B &lt;script&gt;alert(1)&lt;/script&gt;</h1>
+<li>use &lt;div&gt; &amp; &#x27;quotes&#x27;</li>
+含未转义 <script 次数: 0
+
+## 验收 12：HTML 非法输入不覆盖已有输出（AC-12）
+$ printf KEEP > keep.html && python -m resume_gen --input examples/profile_invalid_date.json --format html --output keep.html
+resume_gen: 输入错误: experience[1].start = "2023年3月"，期望格式 YYYY-MM
+exit=2
+keep.html 内容: KEEP
+
+## 验收 11：非法 --format（AC-11）
+$ python -m resume_gen --input examples/profile_full.json --format pdf --output out11.md
+usage: resume_gen [-h] --input INPUT [--format {md,html}] [--output OUTPUT]
+resume_gen: error: argument --format: invalid choice: 'pdf' (choose from 'md', 'html')
+exit=2
+ls: cannot access 'out11.md': No such file or directory
