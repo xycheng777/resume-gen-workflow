@@ -1,0 +1,24 @@
+$ python -m pytest -v   # 2026-12-26，Windows 11 · Python 3.13.14 · pytest 9.2.0
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\谢永成\WorkBuddy\2026-12-26-16-52-25\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\谢永成\WorkBuddy\2026-12-26-16-52-25\resume-gen-workflow
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 13 items
+
+tests/test_cli.py::test_cli_error_does_not_overwrite PASSED              [  7%]
+tests/test_cli.py::test_cli_default_output_overwrites_silently PASSED    [ 15%]
+tests/test_html.py::test_html_full_profile_structure PASSED              [ 23%]
+tests/test_html.py::test_html_escapes_user_text PASSED                   [ 30%]
+tests/test_html.py::test_html_hides_empty_sections PASSED                [ 38%]
+tests/test_html.py::test_html_invalid_format_exits_without_writing PASSED [ 46%]
+tests/test_html.py::test_html_invalid_profile_does_not_overwrite PASSED  [ 53%]
+tests/test_loader.py::test_invalid_start_report_path PASSED              [ 61%]
+tests/test_loader.py::test_invalid_month_13 PASSED                       [ 69%]
+tests/test_renderer.py::test_full_profile_section_order PASSED           [ 76%]
+tests/test_renderer.py::test_hide_empty_sections PASSED                  [ 84%]
+tests/test_renderer.py::test_contact_single_email PASSED                 [ 92%]
+tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
+
+============================= 13 passed in 0.42s ==============================
