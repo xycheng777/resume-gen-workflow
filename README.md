@@ -124,13 +124,13 @@ python -m pytest -q
 
 | 记录 | 链接 |
 |---|---|
-| Issue #1 需求规格 v2.0 | [待回填](#) |
-| PR #2 设计文档与原型（docs/v2-spec-design） | [待回填](#) |
-| PR #3 HTML 输出实现（feat/html-output） | [待回填](#) |
-| Issue #4 缺陷：HTML 默认输出文件名与 D17 不符 | [待回填](#) |
-| PR #5 缺陷修复（fix/html-default-output） | [待回填](#) |
-| Actions 运行记录（PR 与 main） | [待回填](#) |
-| Release v2.0 | [待回填](#) |
+| Issue #1 需求规格 v2.0 | https://github.com/xycheng777/resume-gen-workflow/issues/1 |
+| PR #2 设计文档与原型（docs/v2-spec-design） | https://github.com/xycheng777/resume-gen-workflow/pull/2 |
+| PR #3 HTML 输出实现（feat/html-output） | https://github.com/xycheng777/resume-gen-workflow/pull/3 |
+| Issue #4 缺陷：HTML 默认输出文件名与 D17 不符 | https://github.com/xycheng777/resume-gen-workflow/issues/4 |
+| PR #5 缺陷修复（fix/html-default-output） | https://github.com/xycheng777/resume-gen-workflow/pull/5 |
+| Actions 运行记录（PR 与 main） | https://github.com/xycheng777/resume-gen-workflow/actions |
+| Release v2.0 | https://github.com/xycheng777/resume-gen-workflow/releases/tag/v2.0 |
 
 ## 基线声明与范围
 

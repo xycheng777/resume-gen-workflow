@@ -75,11 +75,13 @@ tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
 
 | 运行 | 触发 | 结果 | 链接 |
 |---|---|---|---|
-| PR #3（feat/html-output） | pull_request | 待回填（提交后查看 Checks） | 待回填 |
-| main（PR #3 合并后） | push | 待回填 | 待回填 |
-| PR 审查 / 缺陷修复（PR #5） | pull_request | 待回填 | 待回填 |
+| PR #2（docs/v2-spec-design，8 passed） | pull_request | ✅ test (3.12) / test (3.13) 通过 | [Actions run 51942969460](https://github.com/xycheng777/resume-gen-workflow/actions/runs/51942969460) |
+| PR #3（feat/html-output，13 passed） | pull_request | ✅ test (3.12) / test (3.13) 通过 | [Actions run 51943109290](https://github.com/xycheng777/resume-gen-workflow/actions/runs/51943109290) |
+| main（PR #3 合并后，13 passed） | push | ✅ test (3.12) / test (3.13) 通过 | [Actions run 51943201130](https://github.com/xycheng777/resume-gen-workflow/actions/runs/51943201130) |
+| PR #5（fix/html-default-output，14 passed） | pull_request | ✅ test (3.12) / test (3.13) 通过 | [Actions run 51943308656](https://github.com/xycheng777/resume-gen-workflow/actions/runs/51943308656) |
+| main（PR #5 合并后，14 passed） | push | ✅ test (3.12) / test (3.13) 通过 | [Actions run 51943378980](https://github.com/xycheng777/resume-gen-workflow/actions/runs/51943378980) |
 
-> 原始证据归档：`evidence/ci-*.txt`（导出或截图，见 `evidence/README.md`）。
+> 原始日志已归档：`evidence/ci-pr2.txt`、`ci-pr3.txt`、`ci-main-pr3.txt`、`ci-pr5.txt`、`ci-main-pr5.txt`（头部含 run 与 job 链接，正文为 `Run tests` 步骤输出）。
 
 ## 5. 人工验收（对照 AC，本地实测）
 
@@ -107,7 +109,7 @@ tests/test_renderer.py::test_stable_desc_sort PASSED                     [100%]
 | 依赖边界 | 仅用标准库 `html`；整型 / 列表等结构复用 v1.0 预处理函数，无第三方依赖 | 通过 |
 | 文档同步 | README、requirements、design、testing 已随 PR 更新 | 通过 |
 
-> PR 页面上的实际审查评论与回复待回填链接（合并后补到 `evidence/` 与本表）。
+> PR 页面上的实际审查评论：[PR #2 审查意见](https://github.com/xycheng777/resume-gen-workflow/pull/2#pullrequestreview-6514182807)（文档与原型）、[PR #3 审查意见](https://github.com/xycheng777/resume-gen-workflow/pull/3#pullrequestreview-6514187878)（发现 AC-13 缺陷）、[PR #5 审查意见](https://github.com/xycheng777/resume-gen-workflow/pull/5#pullrequestreview-6514194648)（修复复验）；评论原文已归档至 `evidence/pr-reviews.md`。
 
 ### 6.2 缺陷记录（Issue #4）
 

@@ -1,0 +1,35 @@
+# GitHub Actions run 51942969460: Python tests (pull_request, docs/v2-spec-design @ ea37d84)
+# URL: https://github.com/xycheng777/resume-gen-workflow/actions/runs/51942969460
+# conclusion: success | created: 2026-12-26T11:44:55Z
+# job: test (3.12) -> success | https://github.com/xycheng777/resume-gen-workflow/actions/runs/51942969460/job/160597522095
+# job: test (3.13) -> success | https://github.com/xycheng777/resume-gen-workflow/actions/runs/51942969460/job/160597522363
+
+===== test (3.12)/5_Run tests.txt =====
+﻿2026-12-26T11:45:08.7127622Z ##[group]Run python -m pytest -q
+[36;1mpython -m pytest -q[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+##[endgroup]
+........                                                                 [100%]
+8 passed in 0.15s
+
+===== test (3.13)/5_Run tests.txt =====
+﻿2026-12-26T11:45:10.5037970Z ##[group]Run python -m pytest -q
+[36;1mpython -m pytest -q[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+##[endgroup]
+........                                                                 [100%]
+8 passed in 0.06s
